@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Age Checker</title>
+</head>
+<body>
+  <h1>Age Checker</h1>
+
+  <form id="age-form">
+    <label for="age">Enter your age:</label>
+    <input id="age" type="number" min="0" required>
+    <button type="submit">Check</button>
+  </form>
+
+  <p id="result" aria-live="polite"></p>
+
+  <script>
+    const form = document.querySelector("#age-form");
+    const result = document.querySelector("#result");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const age = Number(document.querySelector("#age").value);
+
+      try {
+        const response = await fetch("/api/age-category", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ age })
+        });
+
+        if (!response.ok) {
+          result.textContent = "The server rejected that age.";
+          return;
+        }
+
+        const data = await response.json();
+        result.textContent = `Category: ${data.category}`;
+      } catch (error) {
+        console.error(error);
+        result.textContent = "Could not reach the Java server.";
+      }
+    });
+  </script>
+</body>
+</html>
