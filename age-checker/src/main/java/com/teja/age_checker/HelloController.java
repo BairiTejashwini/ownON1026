@@ -25,7 +25,7 @@ public Map<String, String> ageCategory(@RequestBody Map<String, Integer> request
     }
 
     String category = age < 18 ? "younger"
-                    : age < 65 ? "adult"
+                    : age < 64 ? "adult"
                     : "older";
 
     return Map.of("category", category);
