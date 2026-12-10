@@ -17,4 +17,13 @@ jobs:
         run: javac *.java
         
       - name: Run Java program
-        run: echo "42" | java Tej
+        run: |
+          output=$(printf '42\n' | java Tej)
+          echo "$output"
+          {
+            echo "## Java program output"
+            echo ""
+            echo '```text'
+            echo "$output"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
